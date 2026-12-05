@@ -73,7 +73,11 @@ try {
   Invoke-Checked "git add" { git add . }
   Invoke-Checked "git commit" { git commit -m "Deploy LocalBox Studio web edition" | Out-Null }
   Invoke-Checked "git remote add" { git remote add origin $remoteUrl }
-  Invoke-Checked "git push gh-pages" { git push -f origin gh-pages }
+  if ($env:HTTPS_PROXY) {
+    Invoke-Checked "git push gh-pages" { git -c http.proxy=$env:HTTPS_PROXY -c https.proxy=$env:HTTPS_PROXY push -f origin gh-pages }
+  } else {
+    Invoke-Checked "git push gh-pages" { git push -f origin gh-pages }
+  }
 } finally {
   Set-Location $Root
   if (Test-Path $tempBranchDir) { Remove-Item -Recurse -Force $tempBranchDir }
