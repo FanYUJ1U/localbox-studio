@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-offline/
+/seller-kit/
+/seller-kit/private-key.json
+/seller-kit/issued-keys.csv
+*.local
+.DS_Store
